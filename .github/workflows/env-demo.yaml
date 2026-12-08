@@ -1,7 +1,7 @@
 name: env-demo
 on: workflow_dispatch
 env:
-  app_env: "dev"
+  app_env: "dev" 
 jobs:
   env-demo:
    runs-on: ubuntu-latest
