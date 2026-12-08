@@ -1,0 +1,23 @@
+
+name: inputs-demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select deployment environment"
+        required: true
+        default: dev
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
+
+jobs:
+  inputs-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy the app
+        run: echo "Deploying the application to ${{ inputs.environment }}"
