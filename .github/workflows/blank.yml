@@ -1,21 +1,12 @@
-name: My First GitHub Actions
-
+name: hello world
 on: workflow_dispatch
-  push:
-    branches:
-      - main
+jobs: 
+ hello:
+  runs-on: ubuntu-latest
+  steps: 
+   - name: hello world
+     run: |
+     echo "this is line one"
+     echo "this is line two"
+     echo "this is line three"
 
-jobs:
-  demo:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Print Messages
-        run: |
-          echo "this is line one"
-          echo "this is line two"
-          echo "this is line three"
-          echo "this is line four"
-          echo "this is line five"
-          echo "this is line six" 
-  
