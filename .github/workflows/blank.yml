@@ -6,11 +6,11 @@ jobs:
   steps: 
    - name: hello world
      run: |
-     echo " this is line one"
+     echo "this is line one"
      echo "this is line two"
      echo "this is line three"
      echo "thhis is line four"
      echo "this is line five"
-     echo this is line six"
+     echo "this is line six"
     
   
