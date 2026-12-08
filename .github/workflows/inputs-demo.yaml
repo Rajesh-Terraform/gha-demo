@@ -2,7 +2,7 @@
 name: inputs-demo
 
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
     inputs:
       environment:
         description: "Select deployment environment"
@@ -13,10 +13,12 @@ on:
           - dev
           - test
           - prod
-       aritifact_tag:
-          description: choose the git tag to deploy
-          required: true 
-       
+
+      artifact_tag:
+        description: "Choose the Git tag to deploy"
+        required: true
+        type: string
+        default: v1.0.0
 
 jobs:
   inputs-demo:
@@ -24,4 +26,4 @@ jobs:
 
     steps:
       - name: Deploy the app
-        run: echo "Deploying the ${{ inputs.artifact_tag }} application to ${{ inputs.environment }}"
+        run: echo "Deploying artifact ${{ inputs.artifact_tag }} to ${{ inputs.environment }}"
