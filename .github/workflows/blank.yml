@@ -1,12 +1,25 @@
 name: hello world
 on: workflow_dispatch
 jobs: 
- hello:
+ build:
   runs-on: ubuntu-latest
   steps: 
-   - name: hello world
-     run: |
-      echo "this is line one"
-      echo "this is line two"
-      echo "this is line three"
+   - name: build step
+     run: echo "a demo build"
 
+  test: 
+    runs-on: ubuntu-latest
+    steps: 
+     - name: test phase
+       run: echo "runining test case"
+
+
+    deployment: 
+     runs-on: ubuntu-latest
+     steps: 
+      - name: deploy the app
+        run: echo "deployment the app"
+   
+   
+   
+     
