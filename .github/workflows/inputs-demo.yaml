@@ -13,6 +13,10 @@ on:
           - dev
           - test
           - prod
+       aritifact_tag:
+          description: choose the git tag to deploy
+          required: true 
+       
 
 jobs:
   inputs-demo:
@@ -20,4 +24,4 @@ jobs:
 
     steps:
       - name: Deploy the app
-        run: echo "Deploying the application to ${{ inputs.environment }}"
+        run: echo "Deploying the ${{ inputs.artifact_tag }} application to ${{ inputs.environment }}"
