@@ -3,7 +3,7 @@ name: github actions demo
 on: push 
 
 jobs:
-  actio-demo:
+  action-demo:
     runs-on: ubuntu-latest
     steps:
      - name: checkout the code
