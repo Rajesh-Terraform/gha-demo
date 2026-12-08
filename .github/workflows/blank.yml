@@ -1,14 +1,17 @@
-name: hello world
+name: github actions
 
 on: push
 
 jobs:
-  build:
+  actio-demo:
     runs-on: ubuntu-latest
     steps:
-      - name: Build Step
-        run: echo "hello, ${{ secrets.DOCKER_PASSWORD }}"
-
+     - name: checkout the code
+       uses: actions/checkout@v4
+     - name: print index.html file
+       run: cat index.html
+     
+     
   test:
     runs-on: ubuntu-latest
     needs: build
