@@ -17,3 +17,5 @@ jobs:
 
       - name: Print All Variables Under GitHub
         run: echo '${{ toJSON(github) }}'
+      - name: print environment variables
+        run: echo "$GITHUB.SHA"
