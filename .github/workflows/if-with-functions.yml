@@ -1,0 +1,53 @@
+name: IF Nice Example
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+
+jobs:
+  quality_checks:
+    if: ${{ startsWith(github.ref_name, 'feature') && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Perform Code Quality
+        run: echo "Performing quality checks on the code"
+
+  dev-deploy:
+    needs: quality_checks
+    if: ${{ github.ref_name == 'develop' && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Dev Deploy
+        run: echo "Deploying the application to development"
+
+  prod-deploy:
+    needs: quality_checks
+    if: ${{ github.ref_name == 'main' && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Prod Deploy
+        run: echo "Deploying the code to production"
+
+  success_notify:
+    needs: [quality_checks, dev-deploy, prod-deploy]
+    if: ${{ always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notify Success
+        run: echo "Success notification sent to the team"
+
+  failure_notify:
+    needs: [quality_checks, dev-deploy, prod-deploy]
+    if: ${{ always() && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notify Failure
+        run: echo "Failure notification sent to the team" 
