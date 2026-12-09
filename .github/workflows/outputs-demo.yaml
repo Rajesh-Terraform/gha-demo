@@ -1,0 +1,27 @@
+name: outputs-demo
+on: push
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: step one
+        run: echo "version=0.0.1" >> $GITHUB-OUTPT
+        id:  step1
+      - name: step two
+        run: echo "this version is ${{ steps.step1.outputs.version }}"
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
