@@ -14,3 +14,5 @@ jobs:
           echo "This branch is: ${{ github.ref_name }}"
           echo "This actor is: ${{ github.actor }}"
           echo "This workflow name is: ${{ github.workflow }}"
+      - name: print all varibles under github
+        run: "${{ tojson(github) }}"
