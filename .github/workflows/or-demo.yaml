@@ -1,0 +1,12 @@
+name: OR Condition Demo
+
+on: push
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run for Rajesh or Rajesh Terraform
+        if: github.actor == 'rajesh' || github.actor == 'rajesh-terraform'
+        run: echo "It is triggered by Rajesh or Rajesh Terraform"
